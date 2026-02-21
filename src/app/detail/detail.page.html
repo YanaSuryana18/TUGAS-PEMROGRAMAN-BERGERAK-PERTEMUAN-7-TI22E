@@ -1,0 +1,18 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start"><ion-back-button defaultHref="/home"></ion-back-button></ion-buttons>
+    <ion-title>Detail Profil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" style="--background: #f4f7f6;">
+  <div style="text-align: center; padding: 20px 0;">
+    <img [src]="'https://ui-avatars.com/api/?name=' + mhs?.nama + '&size=128&background=random&color=fff'" style="border-radius: 25px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);" />
+    <h1 style="font-weight: bold; margin-top: 15px;">{{ mhs?.nama }}</h1>
+  </div>
+
+  <ion-card style="border-radius: 15px;">
+    <ion-item lines="full"><ion-icon name="id-card-outline" slot="start"></ion-icon><ion-label><p>NIM</p><h2>{{ mhs?.nim }}</h2></ion-label></ion-item>
+    <ion-item lines="none"><ion-icon name="school-outline" slot="start"></ion-icon><ion-label><p>Program Studi</p><h2>{{ mhs?.prodi }}</h2></ion-label></ion-item>
+  </ion-card>
+</ion-content>

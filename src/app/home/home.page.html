@@ -1,0 +1,77 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary">
+    <ion-title>Universitas Muhammadiyah Cirebon</ion-title>
+    <ion-buttons slot="end">
+      <ion-button>
+        <ion-icon slot="icon-only" name="notifications-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="dashboard-container">
+  <div class="header-wave">
+    <div class="welcome-text">
+      <h1>Halo, Yana Suryana! 👋</h1>
+      <p>Mengelola <b>{{ allMahasiswa.length }}</b> Mahasiswa Terdaftar</p>
+    </div>
+  </div>
+
+  <div class="search-box">
+    <ion-searchbar
+      placeholder="Cari nama lengkap..."
+      (ionInput)="handleSearch($event)"
+      class="custom-search">
+    </ion-searchbar>
+  </div>
+
+  <ion-list lines="none" class="ion-padding">
+    <div class="section-label">Daftar Mahasiswa Aktif</div>
+
+    <ion-item-sliding *ngFor="let mhs of listMahasiswa">
+      <ion-item [routerLink]="['/detail', mhs.id]" class="premium-item" detail="false">
+
+        <ion-avatar slot="start" class="custom-avatar">
+          <img [src]="'https://ui-avatars.com/api/?name=' + mhs.nama + '&background=random&color=fff&size=128'"
+               [alt]="mhs.nama" />
+        </ion-avatar>
+
+        <ion-label>
+          <h2 class="full-name">{{ mhs.nama }}</h2>
+
+          <div class="info-badges">
+            <span class="badge-nim">
+              <ion-icon name="id-card-outline"></ion-icon> {{ mhs.nim }}
+            </span>
+            <span class="badge-prodi">
+              <ion-icon name="school-outline"></ion-icon> {{ mhs.prodi }}
+            </span>
+          </div>
+        </ion-label>
+
+        <ion-badge slot="end" color="success" class="status-badge">Aktif</ion-badge>
+      </ion-item>
+
+      <ion-item-options side="end">
+        <ion-item-option color="primary" [routerLink]="['/edit-mhs', mhs.id]" class="option-btn">
+          <ion-icon slot="icon-only" name="pencil-outline"></ion-icon>
+        </ion-item-option>
+        <ion-item-option color="danger" (click)="hapus(mhs.id)" class="option-btn">
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+
+    </ion-item-sliding>
+  </ion-list>
+
+  <div *ngIf="listMahasiswa.length === 0" class="empty-state">
+    <img src="https://illustrations.popsy.co/amber/searching.svg" alt="not found" />
+    <p>Nama mahasiswa tidak ditemukan...</p>
+  </div>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button routerLink="/tambah-mhs" color="warning">
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

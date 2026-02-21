@@ -1,0 +1,62 @@
+/* Background premium */
+.premium-bg {
+  --background: linear-gradient(135deg, #f5f7fa, #e4ecf5);
+}
+
+/* Center content */
+.center-content {
+  margin-top: 40px;
+}
+
+/* Card */
+.premium-card {
+  border-radius: 22px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  padding: 10px;
+}
+
+/* Avatar */
+.avatar-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+ion-avatar {
+  width: 90px;
+  height: 90px;
+}
+
+ion-avatar ion-icon {
+  font-size: 90px;
+  color: var(--ion-color-secondary);
+}
+
+/* Text */
+.label-text {
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.id-text {
+  font-size: 3rem;
+  font-weight: 700;
+  margin: 10px 0;
+}
+
+.desc-text {
+  font-size: 15px;
+  line-height: 1.6;
+  margin-top: 20px;
+}
+
+/* Action Buttons */
+.action-buttons {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}

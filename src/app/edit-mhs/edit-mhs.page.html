@@ -1,0 +1,18 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start"><ion-back-button></ion-back-button></ion-buttons>
+    <ion-title>Edit Data Mahasiswa</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="form-container">
+    <ion-item lines="full"><ion-label position="stacked">Nama</ion-label><ion-input [(ngModel)]="nama"></ion-input></ion-item>
+    <ion-item lines="full"><ion-label position="stacked">NIM</ion-label><ion-input [(ngModel)]="nim" type="number"></ion-input></ion-item>
+    <ion-item lines="full"><ion-label position="stacked">Prodi</ion-label><ion-input [(ngModel)]="prodi"></ion-input></ion-item>
+    
+    <ion-button expand="block" (click)="simpan()" class="ion-margin-top">
+      <ion-icon slot="start" name="save-outline"></ion-icon> Perbarui Data
+    </ion-button>
+  </div>
+</ion-content>

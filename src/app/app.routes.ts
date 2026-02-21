@@ -1,0 +1,9 @@
+import { Routes } from '@angular/router';
+
+export const routes: Routes = [
+  { path: '', redirectTo: 'home', pathMatch: 'full' },
+  { path: 'home', loadComponent: () => import('./home/home.page').then(m => m.HomePage) },
+  { path: 'tambah-mhs', loadComponent: () => import('./tambah-mhs/tambah-mhs.page').then(m => m.TambahMhsPage) },
+  { path: 'edit-mhs/:id', loadComponent: () => import('./edit-mhs/edit-mhs.page').then(m => m.EditMhsPage) },
+  { path: 'detail/:id', loadComponent: () => import('./detail/detail.page').then(m => m.DetailPage) },
+];
